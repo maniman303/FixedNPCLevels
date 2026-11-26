@@ -6,7 +6,7 @@
 namespace FormUtil
 {
 	template <class T>
-	T* GetFormAs(uint32_t id)
+	T* GetFormByIdAs(uint32_t id)
 	{
 		auto form = RE::TESForm::GetFormByID(id);
 		if (form == NULL)
@@ -17,7 +17,25 @@ namespace FormUtil
 		return form->As<T>();
 	}
 
-	uint32_t GetFormId(std::string modname, uint32_t formid);
+	uint32_t GetFormId(const std::string& modname, uint32_t formid);
+
+	template <class T>
+	T* GetFormAs(const std::string& modname, uint32_t formid)
+	{
+		auto id = FormUtil::GetFormId(modname, formid);
+		if (id == NULL)
+		{
+			return NULL;
+		}
+
+		auto form = RE::TESForm::GetFormByID(id);
+		if (form == NULL)
+		{
+			return NULL;
+		}
+
+		return form->As<T>();
+	}
 
 	uint32_t GetFormIdFromJson(Json::Value container);
 

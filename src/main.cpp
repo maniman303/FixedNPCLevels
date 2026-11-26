@@ -1,6 +1,8 @@
 #include "NpcProcessor.h"
 #include "ExceptionManager.h"
 #include "OverridesProcessor.h"
+#include "ActorProcessor.h"
+#include "Hooks.h"
 
 bool InitModCore(const F4SE::QueryInterface* a_f4se)
 {
@@ -23,13 +25,9 @@ void OnMessage(F4SE::MessagingInterface::Message* message)
 {
 	if (message->type == F4SE::MessagingInterface::kGameDataReady)
 	{
-		OverridesProcessor::ProcessAll();
+		ActorProcessor::Init();
 
-		ExceptionManager::Load();
-
-		NpcProcessor::ProcessAll();
-
-		ExceptionManager::Clear();
+		// TODO: Process actors
 
 		REX::INFO("Finished pre-game processing.");
 	}
@@ -37,7 +35,7 @@ void OnMessage(F4SE::MessagingInterface::Message* message)
 
 F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
 {
-	F4SE::Init(a_f4se);
+	F4SE::Init(a_f4se, { .trampoline = true });
 
 	InitModCore(a_f4se);
 

@@ -24,15 +24,15 @@ add_rules("plugin.vsxmake.autoupdate")
 add_requires("jsoncpp")
 
 -- targets
-target("FixedNPCLevels")
+target("FixedNPCHealthPoints")
     -- add dependencies to target
     add_deps("commonlibf4")
 
     -- add commonlibsse plugin
     add_rules("commonlibf4.plugin", {
-        name = "FixedNPCLevels",
+        name = "FixedNPCHealthPoints",
         author = "maniman303",
-        description = "F4SE plugin for fixed NPC levels"
+        description = "F4SE plugin for fixed NPC health points"
     })
 
     -- add src files

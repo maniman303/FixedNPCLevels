@@ -35,7 +35,7 @@ bool ExceptionManager::Contains(RE::TESForm* form)
     return exceptionCache.contains(formId);
 }
 
-int LoadFromFile(std::filesystem::directory_entry entry)
+int LoadFromFile(const std::filesystem::directory_entry& entry)
 {
     auto& path = entry.path();
 

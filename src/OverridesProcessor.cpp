@@ -39,9 +39,9 @@ std::optional<OverrideModel> DecodeModel(Json::Value value)
     return res;
 }
 
-void ProcessModel(OverrideModel model)
+void ProcessModel(const OverrideModel& model)
 {
-    auto npc = FormUtil::GetFormAs<RE::TESNPC>(model.npcId);
+    auto npc = FormUtil::GetFormByIdAs<RE::TESNPC>(model.npcId);
     if (npc == NULL)
     {
         return;
@@ -75,7 +75,7 @@ void ProcessModel(OverrideModel model)
     }
 }
 
-int ProcessFile(std::filesystem::directory_entry entry)
+int ProcessFile(const std::filesystem::directory_entry& entry)
 {
     auto& path = entry.path();
 
