@@ -19,7 +19,6 @@ bool ExceptionManager::Contains(RE::TESForm* form)
     }
 
     auto formId = form->GetFormID();
-
     if (formId == 0x7)
     {
         // player form
@@ -32,7 +31,13 @@ bool ExceptionManager::Contains(RE::TESForm* form)
         return true;
     }
 
-    //TODO: Robots
+    auto workbenchBotId = FormUtil::GetFormId("DLCRobot.esm", 69753);
+    auto workbenchBot2Id = FormUtil::GetFormId("DLCRobot.esm", 7917);
+    if (formId == workbenchBotId || formId == workbenchBot2Id)
+    {
+        // workbench bots
+        return true;
+    }
 
     return exceptionCache.contains(formId);
 }
