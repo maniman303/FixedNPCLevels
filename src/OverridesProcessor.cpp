@@ -41,7 +41,7 @@ std::optional<OverrideModel> DecodeModel(Json::Value value)
 
 void ProcessModel(OverrideModel model)
 {
-    auto npc = FormUtil::GetFormAs<RE::TESNPC>(model.npcId);
+    auto npc = FormUtil::GetFormByIdAs<RE::TESNPC>(model.npcId);
     if (npc == NULL)
     {
         return;
@@ -57,16 +57,18 @@ void ProcessModel(OverrideModel model)
 
     if (model.health.has_value())
     {
-        auto healthValueId = FormUtil::GetFormId("Fallout4.esm", 0x2D4);
-        auto healthValue = RE::TESForm::GetFormByID(healthValueId);
-
+        auto healthValue = FormUtil::GetFormAs<RE::ActorValueInfo>("Fallout4.esm", 0x2D4);
         if (healthValue != NULL)
         {
+            auto newHealth = static_cast<float>(model.health.value());
+            npc->SetBaseActorValue(*healthValue, newHealth);
+            npc->data.autoCalcHealth = newHealth;
+
             for (auto tuple : *npc->properties)
             {
                 if (tuple.first == healthValue)
                 {
-                    tuple.second.f = static_cast<float>(model.health.value());
+                    tuple.second.f = newHealth;
 
                     break;
                 }

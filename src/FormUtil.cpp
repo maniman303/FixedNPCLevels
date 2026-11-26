@@ -2,7 +2,7 @@
 
 namespace FormUtil
 {
-	uint32_t GetFormId(std::string modname, uint32_t formid)
+	uint32_t GetFormId(const std::string& modname, uint32_t formid)
 	{
 		if (!modname.length() || !formid) {
 			return 0;

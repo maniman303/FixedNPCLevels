@@ -32,6 +32,8 @@ bool ExceptionManager::Contains(RE::TESForm* form)
         return true;
     }
 
+    //TODO: Robots
+
     return exceptionCache.contains(formId);
 }
 

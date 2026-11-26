@@ -1,27 +1,41 @@
 #include "NpcProcessor.h"
 #include "ExceptionManager.h"
+#include <algorithm>
+
+uint16_t static umin(uint16_t a, uint16_t b) {
+    return std::min(a, b);
+}
+
+uint16_t static umax(uint16_t a, uint16_t b) {
+    return std::max(a, b);
+}
+
+int16_t static imin(int16_t a, int16_t b) {
+    return std::min(a, b);
+}
+
+int16_t static imax(int16_t a, int16_t b) {
+    return std::max(a, b);
+}
 
 void ProcessPCLevelMultNPC(RE::TESNPC* npc)
 {
-    npc->actorData.actorBaseFlags.reset(RE::ACTOR_BASE_DATA::Flag::kPCLevelMult);
- 
     auto calcLevelMin = npc->actorData.calcLevelMin;
     auto calcLevelMax = npc->actorData.calcLevelMax;
 
-    uint16_t newLevel = (calcLevelMin + calcLevelMax) / 2;
-    
-    npc->actorData.calcLevelMin = 0;
-    npc->actorData.calcLevelMax = 0;
+    uint16_t diff = std::abs((int16_t)calcLevelMax - (int16_t)calcLevelMin);
+    if (calcLevelMax > calcLevelMin && diff <= 25) {
+        return;
+    }
 
-    if (calcLevelMin <= newLevel)
-    {
-        npc->actorData.level = newLevel;
-    }
-    else
-    {
-        npc->actorData.level = calcLevelMin;
-        // REX::INFO(std::format("NPC [{0}] has level {1}.", npc->GetFullName(), calcLevelMin));
-    }
+    int16_t minDiff = imax(0, 5 - calcLevelMin);
+    calcLevelMin = calcLevelMin + minDiff;
+    int16_t maxDiff = 10 + imax(0, imin(50 - calcLevelMin, 5));
+    calcLevelMax = umin(calcLevelMin + maxDiff, 99);
+    npc->actorData.calcLevelMin = calcLevelMin;
+    npc->actorData.calcLevelMax = calcLevelMax;
+
+    // REX::INFO(std::format("PC Mult NPC [{0}] '{1}' lvl min {2} lvl max {3}.", npc->GetFormID(), npc->GetFullName(), calcLevelMin, calcLevelMax));
 }
 
 void ProcessFixedNPC(RE::TESNPC* npc)
@@ -34,19 +48,14 @@ void ProcessFixedNPC(RE::TESNPC* npc)
         return;
     }
 
-    npc->actorData.calcLevelMin = 0;
-    npc->actorData.calcLevelMax = 0;
+    int16_t minDiff = imax(0, 5 - calcLevelMin);
+    calcLevelMin = calcLevelMin + minDiff;
+    int16_t maxDiff = 10 + imax(0, imin(50 - calcLevelMin, 5));
+    calcLevelMax = umin(calcLevelMin + maxDiff, 99);
+    npc->actorData.calcLevelMin = calcLevelMin;
+    npc->actorData.calcLevelMax = calcLevelMax;
 
-    uint16_t newLevel = (calcLevelMin + calcLevelMax) / 2;
-
-    if (npc->actorData.level >= newLevel)
-    {
-        return;
-    }
-    
-    npc->actorData.level = newLevel;
-
-    // REX::INFO(std::format("NPC [{0}] has level {1}.", npc->GetFullName(), newLevel));
+    // REX::INFO(std::format("NPC [{0}] '{1}' lvl min {2} lvl max {3}.", npc->GetFormID(), npc->GetFullName(), calcLevelMin, calcLevelMax));
 }
 
 void NpcProcessor::ProcessAll()
