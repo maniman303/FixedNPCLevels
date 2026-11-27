@@ -45,6 +45,8 @@ void ProcessFixedNPC(RE::TESNPC* npc)
 
     if (calcLevelMin == 0 && calcLevelMax == 0)
     {
+        npc->actorData.calcLevelMin = npc->actorData.level;
+        npc->actorData.calcLevelMax = npc->actorData.level;
         return;
     }
 
@@ -59,7 +61,7 @@ void ProcessFixedNPC(RE::TESNPC* npc)
     npc->actorData.calcLevelMax = calcLevelMax;
     npc->actorData.level = umin(npc->actorData.level, calcLevelMax);
 
-    // REX::INFO(std::format("NPC [{0}] '{1}' lvl min {2} lvl max {3}.", npc->GetFormID(), npc->GetFullName(), calcLevelMin, calcLevelMax));
+    // REX::INFO(std::format("NPC [0x{0:x}] '{1}' lvl min {2} lvl max {3}.", npc->GetFormID(), npc->GetFullName(), calcLevelMin, calcLevelMax));
 }
 
 void NpcProcessor::ProcessAll()
