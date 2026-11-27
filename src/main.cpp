@@ -1,6 +1,5 @@
 #include "NpcProcessor.h"
 #include "ExceptionManager.h"
-#include "OverridesProcessor.h"
 
 bool InitModCore(const F4SE::QueryInterface* a_f4se)
 {
@@ -23,8 +22,6 @@ void OnMessage(F4SE::MessagingInterface::Message* message)
 {
 	if (message->type == F4SE::MessagingInterface::kGameDataReady)
 	{
-		OverridesProcessor::ProcessAll();
-
 		ExceptionManager::Load();
 
 		NpcProcessor::ProcessAll();
